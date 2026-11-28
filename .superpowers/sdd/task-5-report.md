@@ -218,3 +218,51 @@ BASE_URL=http://localhost:3000 npm run test:e2e -- tests/e2e/core-pages.spec.ts
 - 本任务没有实现 `/search`、`/submit`、`/providers`、`/about` 等后续任务页面；既有导航和纠错链接按计划指向这些后续路由。
 - 分类筛选依赖客户端 JavaScript 处理查询参数，这是纯静态导出下实现即时 URL 筛选的明确取舍；直接打开带查询参数的静态 HTML 已验证可用。
 - 无未解决测试失败、构建错误、活动测试服务器或远程推送。
+
+
+## 7. Review 修正：滚动七天窗口的确定性浏览器断言
+
+### 7.1 缺陷与修改
+
+Review 指出 `tests/e2e/core-pages.spec.ts` 将首页近 7 天 ChangeLog 数量永久写为 6；随着 fixtures 变旧，这会与首页正确的滚动时间窗口冲突。
+
+本次仅修改测试，不改首页生产行为：
+
+- 从真实 `content/changelogs.json` 导入记录。
+- 在测试中使用与首页相同的 UTC 日历日计算：`new Date().toISOString().slice(0, 10)`、当天 `T00:00:00Z`、7 × 86,400,000ms cutoff，并同时排除未来日期。
+- `data-home-changes li` 的期望数量改为 `expectedRecentChanges.length`。
+- 同时移除固定的 KRA 文案断言；改为遍历同一 `expectedRecentChanges`，逐条断言真实 `after` 文本。否则记录全部超出窗口后，即使数量断言归零，固定文案仍会造成第二类时间依赖失败。
+- Node 当前运行环境要求 JSON import attribute，因此最终导入形式为 `import changeLogs from "../../content/changelogs.json" with { type: "json" }`。
+- 测试仍通过 HTTP 访问实际 `out` 构建产物，没有改为主观 mock、跳过断言或修改生产窗口。
+
+### 7.2 验证证据
+
+修改后执行：
+
+```sh
+npm run test && npm run typecheck && npm run lint && npm run build
+```
+
+结果：
+
+- Vitest：8 个文件、50 条测试全部通过。
+- TypeScript 与 ESLint 通过。
+- Next.js 静态构建成功生成 30 页。
+- Pagefind 成功索引 30 页、1 种语言、2737 词。
+
+随后启动真实静态输出：
+
+```sh
+npx --yes serve out -l 3000
+BASE_URL=http://localhost:3000 npm run test:e2e -- tests/e2e/core-pages.spec.ts
+```
+
+第一次执行在收集测试时报告 JSON 模块需要 `type: "json"` import attribute，因此显示 `No tests found`；这不是页面断言失败。补上运行时要求的 import attribute 后，使用同一实际构建产物重新执行，结果为：`10 passed (1.3s)`。
+
+最终再次执行：
+
+```sh
+npm run test && npm run typecheck && npm run lint
+```
+
+结果：50 条单元测试全部通过，TypeScript 与 ESLint 均通过。静态服务器已停止，无活动测试或静态服务器任务；未推送远程。

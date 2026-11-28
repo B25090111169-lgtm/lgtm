@@ -1,10 +1,19 @@
 import { test, expect } from "@playwright/test";
+import changeLogs from "../../content/changelogs.json" with { type: "json" };
 
 test.use({ baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000" });
 
 test("home derives its catalog, paths, changes, and latest entries from content", async ({
   page,
 }) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const todayTime = Date.parse(`${today}T00:00:00Z`);
+  const cutoffTime = todayTime - 7 * 86_400_000;
+  const expectedRecentChanges = changeLogs.filter((change) => {
+    const changeTime = Date.parse(`${change.date}T00:00:00Z`);
+    return changeTime >= cutoffTime && changeTime <= todayTime;
+  });
+
   await page.goto("/");
   await expect(page.getByRole("searchbox")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -13,14 +22,14 @@ test("home derives its catalog, paths, changes, and latest entries from content"
   await expect(page.locator("a[href^='/c/']")).toHaveCount(12);
   await expect(page.locator("a[href^='/p/']")).toHaveCount(4);
   await expect(page.locator("[data-home-paths] a")).toHaveCount(3);
-  await expect(page.locator("[data-home-changes] li")).toHaveCount(6);
+  await expect(page.locator("[data-home-changes] li")).toHaveCount(expectedRecentChanges.length);
   await expect(page.locator("[data-home-latest] article")).toHaveCount(5);
   await expect(page.locator("[data-home-latest] article").first()).toContainText(
     "2026-11-28",
   );
-  await expect(page.locator("[data-home-changes]")).toContainText(
-    "依据 KRA 进出口页面的进口申报期限",
-  );
+  for (const change of expectedRecentChanges) {
+    await expect(page.locator("[data-home-changes]")).toContainText(change.after);
+  }
 });
 
 test("category filters work in exported HTML and preserve shareable URLs", async ({ page }) => {
