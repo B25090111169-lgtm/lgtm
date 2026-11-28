@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run validate:content && next build && pagefind --site out",
     "index:dev": "npm run validate:content && next build && pagefind --site out --output-path public/pagefind",
     "lint": "eslint .",
