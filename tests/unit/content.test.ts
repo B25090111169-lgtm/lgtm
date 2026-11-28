@@ -134,6 +134,51 @@ describe("content schemas", () => {
     expect(providerSchema.safeParse({ ...provider, services: [] }).success).toBe(false);
     expect(changeLogSchema.safeParse({ ...changeLog, changeType: "deleted" }).success).toBe(false);
   });
+
+  it.each([
+    ["entry", entrySchema, makeEntry()],
+    ["source", sourceSchema, makeEntry().sources[0]],
+    ["category", categorySchema, category],
+    ["path", pathSchema, learningPath],
+    ["provider", providerSchema, provider],
+    ["change log", changeLogSchema, changeLog],
+  ])("rejects unknown top-level properties on %s", (_name, schema, value) => {
+    const result = schema.safeParse({ ...value, unexpected: "not allowed" });
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues).toEqual(
+        expect.arrayContaining([expect.objectContaining({ code: "unrecognized_keys" })]),
+      );
+    }
+  });
+
+  it.each([
+    [
+      "entry step",
+      entrySchema,
+      { ...makeEntry(), steps: [{ ...makeEntry().steps[0], unexpected: true }] },
+    ],
+    [
+      "entry source",
+      entrySchema,
+      { ...makeEntry(), sources: [{ ...makeEntry().sources[0], unexpected: true }] },
+    ],
+    [
+      "path step",
+      pathSchema,
+      { ...learningPath, steps: [{ ...learningPath.steps[0], unexpected: true }] },
+    ],
+  ])("rejects unknown nested properties on %s", (_name, schema, value) => {
+    const result = schema.safeParse(value);
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues).toEqual(
+        expect.arrayContaining([expect.objectContaining({ code: "unrecognized_keys" })]),
+      );
+    }
+  });
 });
 
 const originalCwd = process.cwd();

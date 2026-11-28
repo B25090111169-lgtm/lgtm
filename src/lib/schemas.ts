@@ -19,7 +19,7 @@ const httpsUrl = z
     }
   }, "URL must use HTTPS");
 
-export const sourceSchema = z.object({
+export const sourceSchema = z.strictObject({
   entryId: z.string().min(1),
   publisher: z.string().min(1),
   title: z.string().min(1),
@@ -29,7 +29,7 @@ export const sourceSchema = z.object({
 });
 
 export const entrySchema = z
-  .object({
+  .strictObject({
     slug: z.string().regex(/^[a-z0-9-]+$/),
     title: z.string().min(1),
     categoryId: z.string().min(1),
@@ -40,7 +40,7 @@ export const entrySchema = z
     bodyMd: z.string(),
     scope: z.string().min(1),
     steps: z.array(
-      z.object({
+      z.strictObject({
         order: z.number().int().positive(),
         title: z.string().min(1),
         detail: z.string(),
@@ -68,7 +68,7 @@ export const entrySchema = z
     }
   });
 
-export const categorySchema = z.object({
+export const categorySchema = z.strictObject({
   id: z.string().min(1),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
@@ -76,13 +76,13 @@ export const categorySchema = z.object({
   order: z.number().int(),
 });
 
-export const pathSchema = z.object({
+export const pathSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   summary: z.string().min(1),
   steps: z
     .array(
-      z.object({
+      z.strictObject({
         order: z.number().int().positive(),
         entryId: z.string().min(1),
         note: z.string(),
@@ -91,7 +91,7 @@ export const pathSchema = z.object({
     .min(1),
 });
 
-export const providerSchema = z.object({
+export const providerSchema = z.strictObject({
   id: z.string().min(1),
   name: z.string().min(1),
   type: z.string().min(1),
@@ -103,7 +103,7 @@ export const providerSchema = z.object({
   isSponsor: z.boolean(),
 });
 
-export const changeLogSchema = z.object({
+export const changeLogSchema = z.strictObject({
   date: isoDate,
   entryId: z.string().min(1),
   changeType: z.enum(["created", "updated", "verified", "expired"]),
