@@ -9,6 +9,7 @@ type ReviewState = ReturnType<typeof getReviewState>;
 interface ReviewBadgeClientProps {
   entry: Entry;
   initialState: ReviewState;
+  showDate: boolean;
 }
 
 const labels: Record<ReviewState, string> = {
@@ -29,7 +30,7 @@ function browserToday(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-export function ReviewBadgeClient({ entry, initialState }: ReviewBadgeClientProps) {
+export function ReviewBadgeClient({ entry, initialState, showDate }: ReviewBadgeClientProps) {
   const state = useSyncExternalStore(
     subscribe,
     () => getReviewState(entry, browserToday()),
@@ -39,9 +40,11 @@ export function ReviewBadgeClient({ entry, initialState }: ReviewBadgeClientProp
   return (
     <span className={`review-badge review-badge--${state}`}>
       <span className="review-badge__status">{labels[state]}</span>
-      <time className="review-badge__date" dateTime={entry.lastVerified}>
-        核验日期 {entry.lastVerified}
-      </time>
+      {showDate ? (
+        <time className="review-badge__date" dateTime={entry.lastVerified}>
+          核验日期 {entry.lastVerified}
+        </time>
+      ) : null}
     </span>
   );
 }
