@@ -940,3 +940,123 @@ time {
   background: #ffdf70;
   color: var(--foreground);
 }
+
+.trust-section,
+.submit-section {
+  max-width: 64rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.trust-section > h2 {
+  margin: 0 0 1rem;
+}
+
+.trust-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rule-list {
+  padding-left: 1.5rem;
+}
+
+.rule-list li {
+  padding-block: 0.35rem;
+}
+
+.changelog-list h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.change-details {
+  margin: 0;
+}
+
+.change-details > div {
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.change-details dt {
+  font-weight: 700;
+}
+
+.change-details dd {
+  margin: 0.2rem 0 0;
+}
+
+.submit-explanation {
+  padding: 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-hover);
+}
+
+.submit-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  background: #fffef8;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field [aria-invalid="true"] {
+  border: 2px solid var(--status-expired);
+}
+
+.form-error {
+  margin: 0;
+  color: var(--status-expired);
+  font-weight: 700;
+}
+
+.submit-form button {
+  justify-self: start;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.submit-result {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.submit-result > p {
+  font-weight: 700;
+}
+
+.submit-result .form-field {
+  margin-top: 1rem;
+}
+
+@media (max-width: 39.999rem) {
+  .trust-facts {
+    grid-template-columns: 1fr;
+  }
+}
