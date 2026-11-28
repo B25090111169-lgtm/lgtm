@@ -1,69 +1,129 @@
-import Image from "next/image";
+import Link from "next/link";
+import { EntryCard } from "@/components/entry-card";
+import { SearchBox } from "@/components/search-box";
+import {
+  getCategories,
+  getChangeLogs,
+  getEntry,
+  getPaths,
+  getPublishedEntries,
+} from "@/lib/content";
+
+const changeTypeLabels = {
+  created: "新增",
+  updated: "更新",
+  verified: "复核",
+  expired: "失效",
+} as const;
 
 export default function Home() {
+  const categories = getCategories();
+  const paths = getPaths();
+  const today = new Date().toISOString().slice(0, 10);
+  const todayTime = Date.parse(`${today}T00:00:00Z`);
+  const cutoffTime = todayTime - 7 * 86_400_000;
+  const recentChanges = getChangeLogs().filter((change) => {
+    const changeTime = Date.parse(`${change.date}T00:00:00Z`);
+    return changeTime >= cutoffTime && changeTime <= todayTime;
+  });
+  const latestEntries = getPublishedEntries()
+    .toSorted(
+      (a, b) => b.lastVerified.localeCompare(a.lastVerified) || a.slug.localeCompare(b.slug),
+    )
+    .slice(0, 5);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="page-shell">
+      <section className="home-hero min-h-[33svh]" aria-labelledby="home-title">
+        <p className="eyebrow">以官方来源为依据的决策参考</p>
+        <h1 id="home-title">非洲建材出海决策知识库</h1>
+        <p className="home-hero__intro">
+          查询非洲建材准入、清关与合规要求；每项结论均保留原文出处、适用范围和核验日期。
+        </p>
+        <SearchBox />
+      </section>
+
+      <section className="home-section" aria-labelledby="category-title">
+        <div className="section-heading">
+          <p className="eyebrow">按事项浏览</p>
+          <h2 id="category-title">分类目录</h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <ul className="category-index">
+          {categories.map((category) => (
+            <li key={category.id}>
+              <Link href={`/c/${category.slug}/`}>{category.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home-section" data-home-paths aria-labelledby="path-title">
+        <div className="section-heading">
+          <p className="eyebrow">按办理顺序浏览</p>
+          <h2 id="path-title">精选路径</h2>
         </div>
-      </main>
-    </div>
+        <div className="path-index">
+          {paths.map((path) => (
+            <article key={path.slug}>
+              <h3>
+                <Link href={`/p/${path.slug}/`}>{path.title}</Link>
+              </h3>
+              <p>{path.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section" data-home-changes aria-labelledby="changes-title">
+        <div className="section-heading">
+          <p className="eyebrow">内容更新记录</p>
+          <h2 id="changes-title">近 7 天政策变更</h2>
+        </div>
+        {recentChanges.length > 0 ? (
+          <ol className="change-list">
+            {recentChanges.map((change) => {
+              const entry = getEntry(change.entryId);
+              if (!entry) return null;
+              return (
+                <li key={`${change.date}-${change.entryId}-${change.changeType}`}>
+                  <div className="change-list__meta">
+                    <time dateTime={change.date}>{change.date}</time>
+                    <span>{changeTypeLabels[change.changeType]}</span>
+                  </div>
+                  <div>
+                    <h3>
+                      <Link href={`/e/${entry.slug}/`}>{entry.title}</Link>
+                    </h3>
+                    <p>{change.after}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p>近 7 天没有已记录的内容变更。</p>
+        )}
+      </section>
+
+      <section className="home-section" aria-labelledby="latest-title">
+        <div className="section-heading">
+          <p className="eyebrow">按核验日期排序</p>
+          <h2 id="latest-title">最新核验条目</h2>
+        </div>
+        <div className="verification-register" data-home-latest>
+          <div className="verification-register__header" aria-hidden="true">
+            <span>事项与摘要</span>
+            <span>国别</span>
+            <span>分类</span>
+            <span>行业</span>
+            <span>核验日期</span>
+            <span>状态</span>
+          </div>
+          {latestEntries.map((entry) => (
+            <EntryCard entry={entry} key={entry.slug} />
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
