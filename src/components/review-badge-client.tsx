@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { localCalendarDay } from "@/lib/local-date";
 import { getReviewState } from "@/lib/review";
 import type { Entry } from "@/lib/types";
 
@@ -24,10 +25,7 @@ function subscribe() {
 }
 
 function browserToday(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
+  return localCalendarDay();
 }
 
 export function ReviewBadgeClient({ entry, initialState, showDate }: ReviewBadgeClientProps) {

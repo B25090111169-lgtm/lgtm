@@ -6,7 +6,8 @@ import type { FormEvent } from "react";
 import { buildIssueMarkdown, buildIssueUrl } from "@/lib/github";
 import type { IssueInput } from "@/lib/github";
 
-const repository = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY?.trim() ?? "";
+const configuredRepository = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY?.trim() ?? "";
+const repository = configuredRepository === "owner/repo" ? "" : configuredRepository;
 
 type ErrorField = "description" | "sourceUrl";
 

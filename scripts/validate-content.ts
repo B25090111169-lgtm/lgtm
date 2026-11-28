@@ -65,29 +65,74 @@ for (const file of entryFiles) {
 
 const categories = readCollection("categories.json", categorySchema.array()) ?? [];
 const paths = readCollection("paths.json", pathSchema.array()) ?? [];
-readCollection("providers.json", providerSchema.array());
+const providers = readCollection("providers.json", providerSchema.array()) ?? [];
 const changeLogs = readCollection("changelogs.json", changeLogSchema.array()) ?? [];
 
 const entrySlugs = new Set(entries.map(({ value }) => value.slug));
+const publicEntries = entries.filter(({ value }) => value.status !== "draft");
+const publicEntrySlugs = new Set(publicEntries.map(({ value }) => value.slug));
 const categoryIds = new Set(categories.map((category: Category) => category.id));
 
+function validateUnique<T>(
+  file: string,
+  values: T[],
+  fieldPath: string,
+  select: (value: T) => string,
+  label: string,
+): void {
+  const seen = new Set<string>();
+  for (const [index, value] of values.entries()) {
+    const identifier = select(value);
+    if (seen.has(identifier)) addError(file, `${index}.${fieldPath}`, `Duplicate ${label} "${identifier}"`);
+    else seen.add(identifier);
+  }
+}
+
+const seenEntrySlugs = new Set<string>();
 for (const { file, value: entry } of entries) {
+  if (seenEntrySlugs.has(entry.slug)) {
+    addError(file, "slug", `Duplicate entry slug "${entry.slug}"`);
+  } else {
+    seenEntrySlugs.add(entry.slug);
+  }
   if (!categoryIds.has(entry.categoryId)) {
     addError(file, "categoryId", `Unknown categoryId "${entry.categoryId}"`);
   }
   for (const [index, relatedId] of entry.relatedIds.entries()) {
     if (!entrySlugs.has(relatedId)) {
       addError(file, `relatedIds.${index}`, `Unknown entry slug "${relatedId}"`);
+    } else if (entry.status !== "draft" && !publicEntrySlugs.has(relatedId)) {
+      addError(
+        file,
+        `relatedIds.${index}`,
+        `Draft entry slug "${relatedId}" is not a public target`,
+      );
     }
   }
   validateSteps(file, entry.steps);
 }
+validateUnique("categories.json", categories, "id", (category: Category) => category.id, "category ID");
+validateUnique(
+  "categories.json",
+  categories,
+  "slug",
+  (category: Category) => category.slug,
+  "category slug",
+);
+validateUnique("paths.json", paths, "slug", (learningPath: Path) => learningPath.slug, "path slug");
+validateUnique("providers.json", providers, "id", (provider) => provider.id, "provider ID");
 
 const pathsFile = "paths.json";
 for (const [index, learningPath] of (paths as Path[]).entries()) {
   for (const [stepIndex, step] of learningPath.steps.entries()) {
     if (!entrySlugs.has(step.entryId)) {
       addError(pathsFile, `${index}.steps.${stepIndex}.entryId`, `Unknown entry slug "${step.entryId}"`);
+    } else if (!publicEntrySlugs.has(step.entryId)) {
+      addError(
+        pathsFile,
+        `${index}.steps.${stepIndex}.entryId`,
+        `Draft entry slug "${step.entryId}" is not a public target`,
+      );
     }
   }
   validateSteps(pathsFile, learningPath.steps, `${index}.steps`);
@@ -99,7 +144,6 @@ for (const [index, changeLog] of (changeLogs as ChangeLog[]).entries()) {
   }
 }
 
-const publicEntries = entries.filter(({ value }) => value.status !== "draft");
 if (publicEntries.length !== 6) {
   addError("entries", "public", `Expected exactly 6 public entries, found ${publicEntries.length}`);
 }

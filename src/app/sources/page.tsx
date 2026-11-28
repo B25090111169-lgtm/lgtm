@@ -43,8 +43,11 @@ export default function SourcesPage() {
         <h2 id="source-register">当前来源记录</h2>
         <p>以下 {sources.length} 条记录直接来自当前公开条目。</p>
         <ol className="source-list">
-          {sources.map(({ entry, source }) => (
-            <li data-source-record key={`${entry.slug}-${source.url}-${source.title}`}>
+          {sources.map(({ entry, source }, sourceIndex) => (
+            <li
+              data-source-record
+              key={`${entry.slug}-${source.url}-${source.title}-${sourceIndex}`}
+            >
               <p className="source-list__publisher">{source.publisher}</p>
               <a href={source.url} target="_blank" rel="noopener noreferrer">
                 {source.title}

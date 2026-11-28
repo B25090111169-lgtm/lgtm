@@ -1,3 +1,4 @@
+import { localCalendarDay } from "@/lib/local-date";
 import { getReviewState } from "@/lib/review";
 import type { Entry } from "@/lib/types";
 import { ReviewBadgeClient } from "./review-badge-client";
@@ -8,7 +9,7 @@ interface ReviewBadgeProps {
 }
 
 export function ReviewBadge({ entry, showDate = true }: ReviewBadgeProps) {
-  const buildToday = new Date().toISOString().slice(0, 10);
+  const buildToday = localCalendarDay();
   return (
     <ReviewBadgeClient
       entry={entry}

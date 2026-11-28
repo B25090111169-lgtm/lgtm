@@ -363,4 +363,80 @@ describe("content validator", () => {
     expect(result.status, output).toBe(0);
     expect(output.trim()).toBe("Content valid: 6 published entries, 12 categories, 3 paths");
   });
+
+  it("rejects public relationships that target draft entries", () => {
+    fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "content-validator-draft-targets-"));
+    const publicEntry = makeEntry({
+      slug: "public-entry",
+      relatedIds: ["draft-entry"],
+      sources: [{ ...makeEntry().sources[0], entryId: "public-entry" }],
+    });
+    const draftEntry = makeEntry({
+      slug: "draft-entry",
+      status: "draft",
+      sources: [{ ...makeEntry().sources[0], entryId: "draft-entry" }],
+    });
+    writeValidatorJson("entries/public-entry.json", publicEntry);
+    writeValidatorJson("entries/draft-entry.json", draftEntry);
+    writeValidatorJson("categories.json", [category]);
+    writeValidatorJson("paths.json", [
+      { ...learningPath, steps: [{ order: 1, entryId: "draft-entry", note: "Draft target" }] },
+    ]);
+    writeValidatorJson("providers.json", []);
+    writeValidatorJson("changelogs.json", []);
+
+    const result = runValidator();
+    const output = `${result.stdout}${result.stderr}`;
+    expect(result.status).toBe(1);
+    expect(output).toContain(
+      'entries/public-entry.json: relatedIds.0: Draft entry slug "draft-entry" is not a public target',
+    );
+    expect(output).toContain(
+      'paths.json: 0.steps.0.entryId: Draft entry slug "draft-entry" is not a public target',
+    );
+  });
+
+  it("rejects duplicate entry, category, path, and provider identifiers", () => {
+    fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "content-validator-uniqueness-"));
+    const entries = Array.from({ length: 6 }, (_, index) => {
+      const slug = index < 2 ? "duplicate-entry" : `entry-${index + 1}`;
+      return makeEntry({
+        slug,
+        relatedIds: [],
+        sources: [{ ...makeEntry().sources[0], entryId: slug }],
+      });
+    });
+    entries.forEach((entry, index) =>
+      writeValidatorJson(`entries/entry-${index + 1}.json`, entry),
+    );
+    writeValidatorJson("categories.json", [category, category]);
+    writeValidatorJson(
+      "paths.json",
+      Array.from({ length: 2 }, () => ({
+        ...learningPath,
+        steps: [{ order: 1, entryId: "duplicate-entry", note: "Duplicate path target" }],
+      })),
+    );
+    writeValidatorJson("providers.json", [provider, provider]);
+    writeValidatorJson("changelogs.json", []);
+
+    const result = runValidator();
+    const output = `${result.stdout}${result.stderr}`;
+    expect(result.status).toBe(1);
+    expect(output).toContain(
+      'entries/entry-2.json: slug: Duplicate entry slug "duplicate-entry"',
+    );
+    expect(output).toContain('categories.json: 1.id: Duplicate category ID "category-1"');
+    expect(output).toContain('categories.json: 1.slug: Duplicate category slug "category-one"');
+    expect(output).toContain('paths.json: 1.slug: Duplicate path slug "example-path"');
+    expect(output).toContain('providers.json: 1.id: Duplicate provider ID "provider-1"');
+  });
+
+  it("runs the shared validator before both Next.js build commands", () => {
+    const packageJson = JSON.parse(
+      fs.readFileSync(path.join(originalCwd, "package.json"), "utf8"),
+    ) as { scripts: Record<string, string> };
+    expect(packageJson.scripts.build).toMatch(/^npm run validate:content && next build/);
+    expect(packageJson.scripts["index:dev"]).toMatch(/^npm run validate:content && next build/);
+  });
 });

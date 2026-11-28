@@ -50,6 +50,22 @@ test("searches the real Pagefind index, highlights excerpts, filters, and restor
   await restoredPage.close();
 });
 
+test("indexes a term unique to long-form body Markdown", async ({ page }) => {
+  const phrase = "不应扩展为永久安排";
+  const query = `"${phrase}"`;
+  await page.goto(`/search/?q=${encodeURIComponent(query)}`);
+  await expect(page.locator("[data-search-result]")).toHaveCount(1);
+  await expect(page.locator("[data-search-result]")).toContainText(
+    "乌干达建材 PVoC 与进口检验衔接",
+  );
+  expect(
+    (await page.locator("[data-search-result] mark").allTextContents()).join(""),
+  ).toContain(phrase);
+  await expect(
+    page.getByRole("link", { name: "乌干达建材 PVoC 与进口检验衔接" }),
+  ).toHaveAttribute("href", "/e/uganda-pvoc-building-materials/");
+});
+
 test("shows a clearable empty state for a query with no matches", async ({ page }) => {
   const query = "无匹配香蕉量子龘";
   await page.goto(`/search/?q=${encodeURIComponent(query)}`);

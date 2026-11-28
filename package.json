@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && pagefind --site out",
-    "index:dev": "next build && pagefind --site out --output-path public/pagefind",
+    "build": "npm run validate:content && next build && pagefind --site out",
+    "index:dev": "npm run validate:content && next build && pagefind --site out --output-path public/pagefind",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -19,6 +19,8 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

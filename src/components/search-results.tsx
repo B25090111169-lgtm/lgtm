@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { filterEntries } from "@/lib/filter";
+import { localCalendarDay } from "@/lib/local-date";
 import {
   mapPagefindResults,
   readEntryFilters,
@@ -68,7 +69,7 @@ export function SearchResults({ entries }: SearchResultsProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = (searchParams.get("q") ?? "").trim();
-  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [today] = useState(() => localCalendarDay());
   const [retryAttempt, setRetryAttempt] = useState(0);
   const [settledState, setState] = useState<SearchState>({ query: "", status: "idle" });
   const requestId = useRef(0);

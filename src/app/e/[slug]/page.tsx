@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntryCard } from "@/components/entry-card";
+import { EntryBody } from "@/components/entry-body";
 import { ReviewBadge } from "@/components/review-badge";
 import { SourceList } from "@/components/source-list";
 import { getCategories, getEntry, getPublishedEntries } from "@/lib/content";
@@ -66,6 +67,7 @@ export default async function EntryPage({ params }: EntryPageProps) {
         <section data-entry-section="scope" aria-labelledby="entry-scope">
           <h2 id="entry-scope">适用范围</h2>
           <p>{entry.scope}</p>
+          <EntryBody bodyMd={entry.bodyMd} />
         </section>
 
         <section data-entry-section="steps" aria-labelledby="entry-steps">

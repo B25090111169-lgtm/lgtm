@@ -20,9 +20,9 @@ npm run dev -- --hostname 0.0.0.0 --port 7100
 
 ## 纠错与新条目草稿
 
-在 `.env.local` 中把 `NEXT_PUBLIC_GITHUB_REPOSITORY=owner/repo` 的 `owner/repo` 换成真实公开仓库，例如 `example/africa-materials`。
+`.env.example` 中的 `NEXT_PUBLIC_GITHUB_REPOSITORY` 默认留空；如需启用 GitHub 分支，在 `.env.local` 中将其设为真实公开仓库，例如 `NEXT_PUBLIC_GITHUB_REPOSITORY=example-org/example-repo`。文件注释中的示例仅供复制，不会自动启用。
 
-- 未配置或保留 `owner/repo` 占位值时，表单只复制草稿，不发送内容。
+- 留空、未配置或保留 `owner/repo` 占位值时，表单只复制草稿，不发送内容。
 - 配置真实仓库后，表单只打开预填的 GitHub Issue 页面，仍需用户登录并确认；它不会自动创建 Issue。
 - 剪贴板不可用或浏览器阻止新标签页时，页面提供手动复制或打开链接的回退方式。
 
