@@ -72,7 +72,7 @@
 
 ## 4. 数据模型与内容约束
 
-使用 Category、Entry、Source、Path、Provider、ChangeLog 六类 TypeScript 类型，字段与附件保持一致。
+使用 Category、Entry、Source、Path、Provider、ChangeLog 六类 TypeScript 类型，逻辑字段与附件保持一致；代码和 JSON 统一采用 camelCase（例如 `last_verified` 映射为 `lastVerified`、`category_id` 映射为 `categoryId`），不改变字段含义。
 
 - Entry 是主表，包含 slug、title、category_id、countries、industries、audience、summary、body_md、steps、cost、duration、pitfalls、effective_from、last_verified、review_cycle_days、status、sources、related_ids。
 - Source 保存 entry_id、publisher、title、url、published_at、quote。
