@@ -4,7 +4,13 @@ import { getChangeLogs, getPublishedEntries } from "../../src/lib/content";
 const repository = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY?.trim() ?? "";
 const entrySlug = "nigeria-soncap-building-materials";
 
-test.use({ baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000" });
+test("entry query selects and displays the new-entry wording", async ({ page }) => {
+  await page.goto("/submit/?type=entry");
+  await expect(page.getByRole("combobox", { name: "提交类型" })).toHaveValue("entry");
+  await expect(page.getByRole("option", { name: "新条目", exact: true })).toBeAttached();
+  await expect(page.getByRole("combobox", { name: "提交类型" })).toContainText("新条目");
+});
+
 
 test("trust pages use published content and the complete dated changelog", async ({ page }) => {
   const entries = getPublishedEntries();

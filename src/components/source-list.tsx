@@ -7,8 +7,8 @@ interface SourceListProps {
 export function SourceList({ sources }: SourceListProps) {
   return (
     <ol className="source-list">
-      {sources.map((source) => (
-        <li key={`${source.url}-${source.title}`}>
+      {sources.map((source, index) => (
+        <li key={`${source.url}-${source.title}-${index}`}>
           <div className="source-list__heading">
             <div>
               <p className="source-list__publisher">{source.publisher}</p>

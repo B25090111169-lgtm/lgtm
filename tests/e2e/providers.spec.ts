@@ -4,8 +4,6 @@ import { build } from "esbuild";
 import providers from "../../content/providers.json" with { type: "json" };
 import type { Provider } from "../../src/lib/types";
 
-test.use({ baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000" });
-
 const comparisonRows = [
   "name",
   "type",
@@ -104,6 +102,13 @@ test("three real providers can be compared and removed in the exported page", as
   }
   await expect(table).toContainText("收费模式");
   await expect(table).toContainText("非赞助商");
+  for (const provider of providers) {
+    const removeButton = page.getByRole("button", { name: `移除 ${provider.name}`, exact: true });
+    const bounds = await removeButton.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);

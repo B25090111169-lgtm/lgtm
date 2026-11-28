@@ -1,8 +1,6 @@
 import { test, expect } from "@playwright/test";
 import changeLogs from "../../content/changelogs.json" with { type: "json" };
 
-test.use({ baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000" });
-
 test("home derives its catalog, paths, changes, and latest entries from content", async ({
   page,
 }) => {

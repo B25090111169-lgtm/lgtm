@@ -746,6 +746,7 @@ time {
 
 .provider-compare thead button {
   display: block;
+  min-width: 44px;
   margin-top: 0.35rem;
   padding: 0;
   border: 0;

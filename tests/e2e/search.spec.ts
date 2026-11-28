@@ -1,7 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-test.use({ baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000" });
-
 test("searches the real Pagefind index, highlights excerpts, filters, and restores URLs", async ({
   page,
   browser,
