@@ -5,24 +5,24 @@
   "countries": ["KE"],
   "industries": ["建材", "建筑与工程"],
   "audience": ["出口商", "进口商", "制造商", "清关代理"],
-  "summary": "肯尼亚 PVoC 在出口国核验受管产品是否符合肯尼亚技术法规、强制标准或获批规范；适用 PVoC 的建材批次应在装运前取得 CoC，非覆盖来源地则按 KEBS 目的地检验安排处理。",
-  "bodyMd": "## 先判断来源地与产品\n\nKEBS 将 PVoC 定义为在供应国或原产国实施的合格评定。其官方页面同时列出 PVoC 责任区和“不适用 PVoC、须接受目的地检验”的国家和地区，因此不能把所有进口建材都机械归为同一境外认证路径。\n\n## 装运前合格证明\n\n对适用 PVoC 的货物，KEBS 要求进口商确保供应商了解适用标准，并由获授权 PVoC 代理出具 CoC。KRA 将 CoC 用作清关参考文件。\n\n## 2026 年授权安排\n\nIntertek 于 2026-02-11 公布其获 KEBS 任命为 PVoC 合格评定机构，并说明业务按其获分配的来源国责任区执行。选择机构时应同时核对 KEBS 当前责任区，而不是只按机构品牌选择。",
-  "scope": "适用于拟出口肯尼亚的受管建材；是否需在出口国办理 PVoC CoC，取决于产品监管状态、出口国或地区及 KEBS 当期责任区安排。KEBS 列明的豁免货物和不适用 PVoC 的来源地按相应目的地程序处理。",
+  "summary": "肯尼亚 PVoC 在出口国核验受管产品是否符合肯尼亚技术法规、强制标准或获批规范；适用 PVoC 的建材批次应在装运前取得 CoC。不适用 PVoC 的来源国家按 KEBS 目的地检验安排处理；KEBS 标准下特别豁免的货物须另行确认当前适用程序。",
+  "bodyMd": "## 先判断来源地与产品\n\nKEBS 将 PVoC 定义为在相应出口国实施的合格评定；Intertek 则按供应国（country of supply）划分其责任区。两组表述分别使用，不视为可互换定义。KEBS 官方页面列出“不适用 PVoC、须接受目的地检验”的国家和地区；对 KEBS 标准下特别豁免的货物，需另行向 KEBS 或授权机构确认当前适用程序。\n\n## 装运前合格证明与入境核验\n\n对适用 PVoC 的货物，KEBS 要求进口商确保供应商了解适用标准，并由获授权 PVoC 代理出具 CoC。KRA 将受管产品的 PVoC CoC 列为进口清关支持文件。Intertek 将文件审查、适用时检测和检验列为装运前 CoC 流程，同时另列肯尼亚主管机关可在入境点随机核查抽样；后者不是装运前抽样的证据。\n\n## 2026 年授权安排\n\nIntertek 于 2026-02-11 公布其获 KEBS 任命为 PVoC 合格评定机构，并说明业务按其获分配的来源国责任区执行。选择机构时应同时核对 KEBS 当前责任区，而不是只按机构品牌选择。",
+  "scope": "适用于拟出口肯尼亚的受管建材；是否需在出口国办理 PVoC CoC，取决于产品监管状态、出口国或地区及 KEBS 当期责任区安排。不适用 PVoC 的来源国家按 KEBS 目的地检验安排处理；KEBS 标准下特别豁免的货物须另行确认当前适用程序，不与前者混为同一目的地流程。",
   "steps": [
     {
       "order": 1,
       "title": "核定产品、标准和来源地路径",
-      "detail": "确认产品适用的肯尼亚技术法规、强制标准或获批规范，并对照 KEBS 当前区域表判断走 PVoC 还是目的地检验。"
+      "detail": "确认产品适用的肯尼亚技术法规、强制标准或获批规范，并对照 KEBS 当前区域表判断来源地是否适用 PVoC；不适用 PVoC 的来源国家按目的地检验处理，特别豁免货物另确认当前程序。"
     },
     {
       "order": 2,
       "title": "选择对应责任区的授权机构",
-      "detail": "从 KEBS 当前授权的 PVoC 代理中选择覆盖出口国的机构，尽早确认监管范围、认证路线、文件和时间安排。"
+      "detail": "从 KEBS 当前授权的 PVoC 代理中选择覆盖出口国的机构，尽早确认监管范围、所需文件、核验活动和时间安排。"
     },
     {
       "order": 3,
       "title": "提交资料并完成适用核验",
-      "detail": "按机构要求提交出口文件、测试报告等资料，配合文件审查，以及适用时的产品检测、抽样和装运前检验。"
+      "detail": "按机构要求提交原产地证、装箱单、信用证及适用时的测试报告等出口资料，配合文件审查，以及适用时的产品检测和装运前检验；入境点仍可能接受随机核查抽样。"
     },
     {
       "order": 4,
@@ -34,7 +34,7 @@
   "duration": null,
   "pitfalls": [
     "未按出口国核对责任区，可能向无该区域授权的机构申请。",
-    "PVoC 豁免或来源地不适用 PVoC 不等于免除合格评定；应按 KEBS 目的地检验或豁免货物程序办理。",
+    "不适用 PVoC 的来源国家仍须接受目的地检验；KEBS 标准下特别豁免的货物须确认当前适用程序，不能把两类情形混为同一目的地流程。",
     "适用 PVoC 的批次未在装运前取得 CoC，将缺少肯尼亚海关清关所需文件，并可能仍需接受目的地核验。",
     "受其他监管机构管辖的产品，可能还需 PVoC 之外的单独批准。"
   ],
@@ -90,6 +90,30 @@
       "url": "https://www.intertek.com/government/product-conformity/certificate-of-conformity-for-exports-to-kenya/",
       "publishedAt": null,
       "quote": "- Every consignment containing regulated products must be accompanied by a PVoC Certificate of Conformity issued prior to shipment\n- The CoC is a mandatory document for Kenyan Customs clearance\n- The certificate confirms compliance with relevant Kenyan technical regulations and approved standards\n- Kenyan authorities may conduct random verification sampling at the point of entry"
+    },
+    {
+      "entryId": "kenya-pvoc-building-materials",
+      "publisher": "Intertek",
+      "title": "Certificate of Conformity for Exports to Kenya",
+      "url": "https://www.intertek.com/government/product-conformity/certificate-of-conformity-for-exports-to-kenya/",
+      "publishedAt": null,
+      "quote": "- All products fall under the PVoC scope unless specifically exempted under KEBS criteria"
+    },
+    {
+      "entryId": "kenya-pvoc-building-materials",
+      "publisher": "Intertek",
+      "title": "Certificate of Conformity for Exports to Kenya",
+      "url": "https://www.intertek.com/government/product-conformity/certificate-of-conformity-for-exports-to-kenya/",
+      "publishedAt": null,
+      "quote": "3. Submit the required export documentation, which may include:\n\n- Certificate of Origin\n- Test Reports (where applicable)\n- Letters of Credit\n- Packing List\n\n4. Upon receipt, Intertek will arrange a mutually convenient date, time, and location for inspection and/or verification activities.\n\n5. If results are satisfactory, your certificate of conformity will be issued prior to shipment, supporting smooth customs clearance in Kenya."
+    },
+    {
+      "entryId": "kenya-pvoc-building-materials",
+      "publisher": "Kenya Revenue Authority",
+      "title": "Company and Partnership Imports and Exemptions",
+      "url": "https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions",
+      "publishedAt": null,
+      "quote": "To clear any imported goods such as a car, machinery or general merchandise requires the engagement of a licensed customs clearing agent. When engaging with your preferred clearing agent ensure you always provide importation documents including but not limited to:\n\n- A Certificate of Conformity (CoC) from the PVoC agent for regulated products;"
     },
     {
       "entryId": "kenya-pvoc-building-materials",

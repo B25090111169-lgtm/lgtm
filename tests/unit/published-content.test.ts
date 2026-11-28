@@ -96,4 +96,42 @@ describe("published knowledge base", () => {
       ).toBe(true);
     }
   });
+
+  it("preserves review-specific limitations and their official evidence", () => {
+    const entries = getPublishedEntries();
+    const uganda = entries.find((entry) => entry.slug === "uganda-pvoc-building-materials");
+    const ghana = entries.find((entry) => entry.slug === "ghana-building-materials-conformity");
+    const nigeria = entries.find((entry) => entry.slug === "nigeria-soncap-building-materials");
+    const kenya = entries.find((entry) => entry.slug === "kenya-pvoc-building-materials");
+
+    expect(uganda?.bodyMd).toContain("CoC 和 CRW");
+    expect(uganda?.bodyMd).not.toContain("CoC 或 CRW");
+    expect(uganda?.cost).toContain("Category A");
+    expect(uganda?.cost).toContain("不主张二者为官方等同对应");
+    expect(ghana?.summary).toContain("应随附");
+    expect(ghana?.summary).toContain("缺证须检测合格后方可清关");
+    expect(
+      nigeria?.sources.some((source) =>
+        source.quote.includes(
+          "SONCAP Certificate is only limited to processing a single PAAR consignment and issued to only one entity",
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      nigeria?.sources.some((source) =>
+        source.quote.includes("PAAR activation can be rejected for a combination of reasons"),
+      ),
+    ).toBe(true);
+    expect(
+      kenya?.sources.some(
+        (source) =>
+          source.publisher === "Kenya Revenue Authority" &&
+          source.quote.includes(
+            "A Certificate of Conformity (CoC) from the PVoC agent for regulated products;",
+          ),
+      ),
+    ).toBe(true);
+    expect(kenya?.bodyMd).not.toContain("供应国或原产国");
+    expect(kenya?.steps[1].detail).not.toContain("认证路线");
+  });
 });

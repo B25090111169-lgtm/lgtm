@@ -575,3 +575,157 @@ npm run lint
 4. UNBS 公告直接抓取返回 403，但搜索索引返回了完整官方 PDF 文本；坦桑尼亚部分 PDF 的直接抓取也出现超时或提取不完整，相关引文通过搜索返回的官方 PDF 文本复核，未使用无法可靠提取的表格细节。
 5. 加纳 EasyPASS 明确不是 2026 年新增强制要求；条目保留既有 HRG 进口检验作为主线。
 6. 无充分依据的费用和周期均保持 `null`；SONCAP 和乌干达费用只覆盖引文明确列出的项目，不代表整批进口总成本。
+
+
+## 6. 2026-11-28 七项复核修正
+
+本节仅追加本轮复核的修正、证据和实测结果，不改写第 1–5 节的历史记录。
+
+### 6.1 乌干达：部署期与双证放行条件
+
+- 修正：将 `bodyMd` 中的“持有效 CoC 或 CRW”改为“在新 ePortal 部署后期间，随附有效 CoC 和 CRW 的批次将‘无条件且无任何延误放行’”，并明确不得扩展为永久安排、CoC 单证放行规则或免除其他手续。
+- 来源：https://www.unbs.go.ug/attachments/alerts/1/PUBLIC%20NOTICE%20E-PORTAL%20AUG%202025%20%281%29.pdf
+- 新增引文：无；保留条目中原有官方 PDF 引文：
+
+> Note that all consignments accompanied with valid Certificate of Conformity (COC) and Certificate of Road Worthiness (CRW) during the post deployment period of the new E-portal system will be released unconditionally without any delays.
+
+- 访问限制：UNBS 官方 PDF 本轮直接抓取仍返回 403；只能使用搜索索引返回的官方 PDF 文本复核，未声称完成直接抓取或人工访问核验。
+
+### 6.2 乌干达：Category 与 Route 标签及费用边界
+
+- 修正：UNBS 费用表统一改称 `Category A/B/C`；SGS 方案保留 `Route A/B/C/D`。条目明确两套标签分别保留，不主张官方等同对应。检测、封识、注册、许可及可能复验的排除项仅归于 SGS 费用表；Route D 不套用 UNBS Category A/B/C 费率。
+- UNBS 来源：https://unbs.go.ug/content.php?src=applicable-pvoc-inspection-fees&content
+- SGS 来源：https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-cp-pca-uganda-datasheet-en.cdn.en.pdf
+- 新增引文：无；保留并分别使用以下既有引文。
+
+UNBS 费用表：
+
+> | **Category A**<br>**(unregistered products)**| **Category B**<br>**(registered products & frequent shipments)**| **Category C**<br>**(certified products)**|
+> | 0.500% FOB value| 0.45% FOB value| 0.25% FOB value|
+> | Minimum fee:   **USD 235**| Minimum fee:  **USD 235**| Minimum fee:    **USD 235**|
+> | Maximum fee:  **USD 3,000**| Maximum fee:  **USD 3,000**| Maximum fee:    **USD 3,000**|
+
+SGS 路线与费用排除项：
+
+> - Route A for unregistered suppliers/products with ad-hoc shipments to Uganda
+> - Route B for Registered suppliers/products with regular goods or frequent shipments to Uganda
+> - Route C for Certified Products
+> - Route D for consolidated/groupage cargo
+
+> The above fees cover the documentary verification and the physical inspection of the goods.
+> The above fees do not include laboratory testing, sealing of containers, registration, and Licensing of Products hence testing, sealing of containers, registration, and licensing are to be charged additionally to the above-mentioned fees
+> Testing fees are charged on a case-by-case basis.
+> The trade may be charged extra for re-inspection, should it prove necessary.
+
+- 访问限制：本轮未获得新的 UNBS 费用页直接抓取结果，未新增或推测费率；SGS 排除项沿用已保存的官方 PDF 引文。
+
+### 6.3 尼日利亚：SC 单一 PAAR/主体及 PAAR 拒绝原因
+
+- 修正：保留 SC 仅用于一个 PAAR 批次且只签发给一个主体的提示；将笼统的“附件与 PC 不一致”收窄为 HS 编码或项目数量差异、申报数量或货值超过 PC 批准范围、所需文件缺失或格式未获批准。
+- 来源：https://son.gov.ng/soncap-faq/
+- 访问情况：SON 官方 FAQ 本轮直接抓取成功。
+- 新增引文 1：
+
+> SONCAP Certificate is only limited to processing a single PAAR consignment and issued to only one entity
+
+- 新增引文 2：
+
+> PAAR activation can be rejected for a combination of reasons, namely:
+>
+> - HS code and number of items approved for the PC differ from that now being declared during PAAR activation
+> - The number of items declared during PAAR activation is more than the number approved on the PC
+> - The value of the articles declared during PAAR activation is more than the value declared and approved on the PC
+> - The required document(s) were not attached, or not in the approved format.
+>   - FormM
+>   - Final Invoice
+>   - Bill Lading
+>   - NSA EUC
+>
+> Other approvals.
+
+- 访问限制：无本轮直接抓取失败；未把 FAQ 所列原因推广为未列明的其他拒绝条件。
+
+### 6.4 肯尼亚：地域措辞、KRA 清关文件、豁免、文件步骤与抽样时点
+
+- 修正：分别表述 KEBS 的“相应出口国”定义和 Intertek 的“供应国”责任区，不再写成“供应国或原产国”的互换定义；KRA 句改为“将受管产品的 PVoC CoC 列为进口清关支持文件”；区分不适用 PVoC 的来源国家与 KEBS 标准下特别豁免货物；补充当前出口文件和核验安排；区分装运前核验与入境点随机核查抽样；步骤 2 删除笼统“认证路线”。
+- KEBS 来源：https://www.kebs.org/pre-export-verification-of-conformity/
+- Intertek 来源：https://www.intertek.com/government/product-conformity/certificate-of-conformity-for-exports-to-kenya/
+- Intertek 任命公告：https://www.intertek.com/news/2026/intertek-appointed-for-trade-assurance-in-kenya/
+- KRA 来源：https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions
+- 访问情况：上述两个 Intertek 页面及 KRA 页面本轮均直接抓取成功；KEBS 直接抓取出现网络错误，未用第三方材料替代。KEBS 的既有引文继续保留，但收窄相关表述。
+- 新增 Intertek 豁免引文：
+
+> - All products fall under the PVoC scope unless specifically exempted under KEBS criteria
+
+- 新增 Intertek 文件、核验安排与装运前签发引文：
+
+> 3. Submit the required export documentation, which may include:
+>
+> - Certificate of Origin
+> - Test Reports (where applicable)
+> - Letters of Credit
+> - Packing List
+>
+> 4. Upon receipt, Intertek will arrange a mutually convenient date, time, and location for inspection and/or verification activities.
+>
+> 5. If results are satisfactory, your certificate of conformity will be issued prior to shipment, supporting smooth customs clearance in Kenya.
+
+- 新增 KRA 清关支持文件引文：
+
+> To clear any imported goods such as a car, machinery or general merchandise requires the engagement of a licensed customs clearing agent. When engaging with your preferred clearing agent ensure you always provide importation documents including but not limited to:
+>
+> - A Certificate of Conformity (CoC) from the PVoC agent for regulated products;
+
+- 本轮直接抓取并复核的既有 Intertek 引文：
+
+> As an authorised conformity assessment body, Intertek will carry out the PVoC Programme processes, including document review, product testing (where applicable), inspection and certification...
+
+> Certification of shipments under the Kenya PVoC Programme will be carried out within Intertek’s assigned Zones of Responsibility, based on the country of supply, regardless of where the certification request is submitted.
+
+> - Kenyan authorities may conduct random verification sampling at the point of entry
+
+- 访问限制：KEBS 本轮直接抓取未成功；特别豁免货物仅写为“须确认当前适用程序”，未虚构其目的地检验流程。随机入境抽样引文不再用于证明装运前抽样。
+
+### 6.5 加纳：保留 should 与缺证后果
+
+- 修正：摘要将 CoA/CoC 改为“应随附”，并补回“缺证须检测合格后方可清关”，不把 `should` 强化为无条件证书 `must`。
+- 来源：https://gsa.gov.gh/import-inspection/
+- 新增引文：无；使用条目已保存的 GSA 官方引文：
+
+> 4. All imported HRGs should be accompanied with a Certificate of Analysis (CoA) or
+>
+> Certificate of Conformance (CoC), with reference to the applicable standard specifications issued by a competent laboratory preferably in the exporting country.
+>
+> 1. Failure to provide a CoA/CoC would mean that the consignment could not be cleared until samples of product have been tested to the applicable Standard and found to have satisfied the requirements.
+
+- 访问限制：本轮未新增 GSA 页面抓取，仅依据此前保存的官方页面引文修正措辞，未声称本轮重新直接核验。
+
+### 6.6 验证器输出与回归测试
+
+- 修正：成功输出改为 `Content valid: 6 published entries, 12 categories, 3 paths`；单元测试使用 `output.trim()` 精确匹配。为让该精确断言验证实际计数，合法 fixture 同步构造 12 个分类和 3 条路径，而不是保留旧的单分类、单路径 fixture。
+- 新增回归覆盖：乌干达 `CoC 和 CRW`、Category/Route 区分，加纳“应随附”和缺证后果，尼日利亚新增 SON 引文，肯尼亚 KRA 引文及删除旧地域/路线措辞。
+- 外部来源：不适用；此项为本地验证器和测试修正。
+- 访问限制：不适用。
+
+### 6.7 本轮实际命令与结果
+
+```text
+npm run validate:content && npm run test -- tests/unit/published-content.test.ts
+Content valid: 6 published entries, 12 categories, 3 paths
+Test Files  1 passed (1)
+Tests       3 passed (3)
+
+npm run test
+Test Files  5 passed (5)
+Tests       33 passed (33)
+
+npm run typecheck
+通过（tsc --noEmit，无错误输出）
+
+npm run lint
+通过（eslint .，无错误输出）
+```
+
+### 6.8 提交追踪
+
+修复提交：待修复提交生成后追加完整 SHA 与 subject；随后以仅修改本报告的提交保存该追踪信息。

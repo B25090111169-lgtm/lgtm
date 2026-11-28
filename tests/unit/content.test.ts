@@ -335,24 +335,32 @@ describe("content validator", () => {
       });
     });
     for (const entry of entries) writeValidatorJson(`entries/${entry.slug}.json`, entry);
-    writeValidatorJson("categories.json", [category]);
-    writeValidatorJson("paths.json", [
-      {
+    writeValidatorJson(
+      "categories.json",
+      Array.from({ length: 12 }, (_, index) => ({
+        ...category,
+        id: `category-${index + 1}`,
+        slug: `category-${index + 1}`,
+        order: index + 1,
+      })),
+    );
+    writeValidatorJson(
+      "paths.json",
+      Array.from({ length: 3 }, (_, index) => ({
         ...learningPath,
+        slug: `example-path-${index + 1}`,
         steps: [
           { order: 1, entryId: "entry-1", note: "One" },
           { order: 2, entryId: "entry-2", note: "Two" },
         ],
-      },
-    ]);
+      })),
+    );
     writeValidatorJson("providers.json", [provider]);
     writeValidatorJson("changelogs.json", [{ ...changeLog, entryId: "entry-1" }]);
 
     const result = runValidator();
     const output = `${result.stdout}${result.stderr}`;
     expect(result.status, output).toBe(0);
-    expect(output).toContain(
-      "Content validation passed: 6 public entries.",
-    );
+    expect(output.trim()).toBe("Content valid: 6 published entries, 12 categories, 3 paths");
   });
 });

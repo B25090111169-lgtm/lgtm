@@ -35,7 +35,7 @@
   "pitfalls": [
     "受管产品无 SC 到港，可能被扣留、检测，甚至由进口商承担费用销毁。",
     "SC 具有批次专属性，只能用于一个 PAAR 批次并签发给一个主体，不能跨批次重复使用。",
-    "PAAR 激活时 HS 编码、项目数量、货值或附件与 PC 不一致，可能导致激活被拒。",
+    "PAAR 激活可能因申报与 PC 的 HS 编码或项目数量不同、申报数量或货值超过 PC 批准范围，或所需文件缺失、格式未获批准而被拒。",
     "2026-03-27 后仍只走旧独立渠道而未完成 NSW 激活，可能无法衔接 Form M、PAAR 和清关。"
   ],
   "effectiveFrom": null,
@@ -82,6 +82,22 @@
       "url": "https://son.gov.ng/soncap-faq/",
       "publishedAt": "2022-08-22",
       "quote": "- Register and activate FIRS TIN on the national trade portal trade.gov.ng\n- Process the PC through any of the IAF\n- Apply for CBN FormM and attach the PC\n- Process the SC through the chosen IAF\n- Apply for NCS PAAR and attach the SC\n- Process NCS SGD\n- Inform the SON Port and Border Operations to process the clearance of the consignment out of the ports.\n\n- Yes, as the SONCAP certificate is consignment specific"
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "SONCAP Certificate is only limited to processing a single PAAR consignment and issued to only one entity"
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "PAAR activation can be rejected for a combination of reasons, namely:\n\n- HS code and number of items approved for the PC differ from that now being declared during PAAR activation\n- The number of items declared during PAAR activation is more than the number approved on the PC\n- The value of the articles declared during PAAR activation is more than the value declared and approved on the PC\n- The required document(s) were not attached, or not in the approved format.\n  - FormM\n  - Final Invoice\n  - Bill Lading\n  - NSA EUC\n\nOther approvals."
     },
     {
       "entryId": "nigeria-soncap-building-materials",
