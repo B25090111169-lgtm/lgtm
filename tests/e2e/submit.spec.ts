@@ -14,6 +14,7 @@ test("entry query selects and displays the new-entry wording", async ({ page }) 
 
 test("trust pages use published content and the complete dated changelog", async ({ page }) => {
   const entries = getPublishedEntries();
+  const publicEntrySlugs = new Set(entries.map((entry) => entry.slug));
   const changes = getChangeLogs();
   const sourceCount = entries.reduce((total, entry) => total + entry.sources.length, 0);
 
@@ -37,16 +38,16 @@ test("trust pages use published content and the complete dated changelog", async
   );
   expect(dates).toEqual([...dates].sort((a, b) => (b ?? "").localeCompare(a ?? "")));
   for (const change of changes) {
+    expect(publicEntrySlugs.has(change.entryId)).toBe(true);
     const item = page.locator(
       `[data-changelog-entry="${change.date}-${change.entryId}-${change.changeType}"]`,
     );
     await expect(item).toContainText(change.after);
     await expect(item).toContainText(change.before ?? "无（首次发布）");
     await expect(item).toContainText(change.editor);
-    await expect(item.getByRole("link")).toHaveAttribute(
-      "href",
-      `/e/${change.entryId}/`,
-    );
+    const href = `/e/${change.entryId}/`;
+    await expect(item.getByRole("link")).toHaveAttribute("href", href);
+    expect((await page.request.get(href)).status()).toBe(200);
   }
 });
 

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EntryFilters } from "@/components/entry-filters";
 import { getCategories, getPublishedEntries } from "@/lib/content";
-import { filterEntries } from "@/lib/filter";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -30,10 +29,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category = getCategories().find((item) => item.slug === slug);
   if (!category) notFound();
 
-  const today = new Date().toISOString().slice(0, 10);
-  const categoryEntries = filterEntries(
-    getPublishedEntries().filter((entry) => entry.categoryId === category.id),
-    { today },
+  const categoryEntries = getPublishedEntries().filter(
+    (entry) => entry.categoryId === category.id,
   );
 
   return (
@@ -44,7 +41,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <p>按国别、行业、适用对象、费用类型和核验时间缩小范围。</p>
       </header>
       <Suspense fallback={<p>正在读取筛选条件…</p>}>
-        <EntryFilters entries={categoryEntries} categorySlug={category.slug} today={today} />
+        <EntryFilters entries={categoryEntries} categorySlug={category.slug} />
       </Suspense>
     </main>
   );

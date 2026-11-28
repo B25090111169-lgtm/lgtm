@@ -364,7 +364,7 @@ describe("content validator", () => {
     expect(output.trim()).toBe("Content valid: 6 published entries, 12 categories, 3 paths");
   });
 
-  it("rejects public relationships that target draft entries", () => {
+  it("rejects public relationships and changelog records that target draft entries", () => {
     fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "content-validator-draft-targets-"));
     const publicEntry = makeEntry({
       slug: "public-entry",
@@ -383,7 +383,9 @@ describe("content validator", () => {
       { ...learningPath, steps: [{ order: 1, entryId: "draft-entry", note: "Draft target" }] },
     ]);
     writeValidatorJson("providers.json", []);
-    writeValidatorJson("changelogs.json", []);
+    writeValidatorJson("changelogs.json", [
+      { ...changeLog, entryId: "draft-entry", after: "Draft change must stay private" },
+    ]);
 
     const result = runValidator();
     const output = `${result.stdout}${result.stderr}`;
@@ -393,6 +395,9 @@ describe("content validator", () => {
     );
     expect(output).toContain(
       'paths.json: 0.steps.0.entryId: Draft entry slug "draft-entry" is not a public target',
+    );
+    expect(output).toContain(
+      'changelogs.json: 0.entryId: Draft entry slug "draft-entry" is not a public target',
     );
   });
 

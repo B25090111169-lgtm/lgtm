@@ -141,6 +141,12 @@ for (const [index, learningPath] of (paths as Path[]).entries()) {
 for (const [index, changeLog] of (changeLogs as ChangeLog[]).entries()) {
   if (!entrySlugs.has(changeLog.entryId)) {
     addError("changelogs.json", `${index}.entryId`, `Unknown entry slug "${changeLog.entryId}"`);
+  } else if (!publicEntrySlugs.has(changeLog.entryId)) {
+    addError(
+      "changelogs.json",
+      `${index}.entryId`,
+      `Draft entry slug "${changeLog.entryId}" is not a public target`,
+    );
   }
 }
 

@@ -1,8 +1,9 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { filterEntries } from "@/lib/filter";
+import { localCalendarDay } from "@/lib/local-date";
 import type { Entry } from "@/lib/types";
 import { EmptyState } from "./empty-state";
 import { EntryCard } from "./entry-card";
@@ -10,7 +11,6 @@ import { EntryCard } from "./entry-card";
 interface EntryFiltersProps {
   entries: Entry[];
   categorySlug: string;
-  today: string;
 }
 
 const fieldNames = ["country", "industry", "audience", "cost", "updated"] as const;
@@ -19,7 +19,8 @@ function uniqueValues(values: string[][]): string[] {
   return [...new Set(values.flat())].sort((a, b) => a.localeCompare(b, "zh-CN"));
 }
 
-export function EntryFilters({ entries, categorySlug, today }: EntryFiltersProps) {
+export function EntryFilters({ entries, categorySlug }: EntryFiltersProps) {
+  const [today] = useState(() => localCalendarDay());
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
