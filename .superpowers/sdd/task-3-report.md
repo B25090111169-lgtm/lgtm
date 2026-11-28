@@ -728,4 +728,4 @@ npm run lint
 
 ### 6.8 提交追踪
 
-修复提交：待修复提交生成后追加完整 SHA 与 subject；随后以仅修改本报告的提交保存该追踪信息。
+修复提交：`6e1ba33bec0f9047904b22098e2a6499a8b7146c` — `fix: address task 3 review findings`。随后的报告-only 提交仅追加此追踪信息。
