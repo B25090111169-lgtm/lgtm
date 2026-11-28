@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 非洲建材出海决策知识库
 
-## Getting Started
+基于 Next.js 静态导出的中文知识库，公开条目来自 `content/`，全文搜索由 Pagefind 提供。
 
-First, run the development server:
+## 本地开发
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+修改内容后，在开发搜索功能前重新生成真实索引：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run index:dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+该命令构建站点，并将 Pagefind 索引写入 `public/pagefind/`，供 Next.js 开发服务器通过 `/pagefind/pagefind.js` 加载。生成的索引已加入 `.gitignore`，不要提交。
 
-## Learn More
+## 生产构建
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+生产构建先执行 `next build`，再自动对 `out/` 运行 Pagefind；部署完整的 `out/` 目录即可，无需另行生成索引。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 验证
 
-## Deploy on Vercel
+```bash
+npm test
+npm run typecheck
+npm run lint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+搜索端到端测试需要先运行 `npm run index:dev` 和开发服务器，再执行：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+BASE_URL=http://127.0.0.1:7100 npm run test:e2e -- tests/e2e/search.spec.ts
+```

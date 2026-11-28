@@ -895,3 +895,48 @@ time {
     scroll-behavior: auto;
   }
 }
+
+.search-page {
+  margin-top: 2rem;
+}
+
+.search-prompt {
+  padding-block: 1rem;
+  color: var(--muted);
+}
+
+.search-error h2 {
+  margin-top: 0;
+}
+
+.search-layout {
+  margin-top: 2rem;
+}
+
+.search-result {
+  padding-block: 1rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.search-result h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.search-result__meta {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-family: var(--font-meta);
+  font-size: 0.875rem;
+}
+
+.search-result__excerpt {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.search-result__excerpt mark {
+  padding-inline: 0.1em;
+  background: #ffdf70;
+  color: var(--foreground);
+}
