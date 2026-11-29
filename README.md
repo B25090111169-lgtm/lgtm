@@ -73,3 +73,17 @@ BASE_URL=http://127.0.0.1:7101 npm run test:e2e
 ```
 
 静态搜索、筛选和表单均在浏览器端运行；部署其他静态服务器时，也应把未知路径映射到 `404.html` 并保留 404 状态码。
+
+## GitHub Pages 自动部署
+
+公开地址为 `https://b25090111169-lgtm.github.io/lgtm/`。推送 `main` 会触发 `.github/workflows/deploy-pages.yml`；也可在 GitHub Actions 中手动运行 `Deploy GitHub Pages`。工作流依次运行测试、ESLint、TypeScript 检查、Next.js 静态导出和 Pagefind 索引，再发布完整 `out/`。
+
+本地复现 Pages 构建：
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/lgtm \
+NEXT_PUBLIC_GITHUB_REPOSITORY=B25090111169-lgtm/lgtm \
+npm run build
+```
+
+本地开发不设置 `NEXT_PUBLIC_BASE_PATH`，仍从 `/` 访问。不要给 `next/link` 或 `next/router` 重复添加 `/lgtm`。
