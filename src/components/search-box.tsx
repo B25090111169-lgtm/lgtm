@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 
 interface SearchBoxProps {
   initialQuery?: string;
@@ -10,7 +11,7 @@ export function SearchBox({ initialQuery = "" }: SearchBoxProps) {
   const [query, setQuery] = useState(initialQuery);
 
   return (
-    <form className="search-box" action="/search/" method="get" role="search">
+    <form className="search-box" action={withBasePath("/search/")} method="get" role="search">
       <label htmlFor="site-search">搜索知识库</label>
       <div className="search-box__controls">
         <input

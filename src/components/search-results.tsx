@@ -10,6 +10,7 @@ import {
   readEntryFilters,
   type EntrySearchResult,
 } from "@/lib/search";
+import { pagefindLoaderSource } from "@/lib/pagefind-loader";
 import type { Entry } from "@/lib/types";
 import type { PagefindAPI } from "@/types/pagefind";
 import { EmptyState } from "./empty-state";
@@ -38,11 +39,7 @@ function loadPagefind(): Promise<PagefindAPI> {
     const script = document.createElement("script");
     script.type = "module";
     script.dataset.pagefindLoader = "";
-    script.textContent = `
-      import { destroy, search } from "/pagefind/pagefind.js";
-      window.pagefind = { destroy, search };
-      document.querySelector("script[data-pagefind-loader]")?.dispatchEvent(new Event("pagefindload"));
-    `;
+    script.textContent = pagefindLoaderSource();
     script.addEventListener(
       "pagefindload",
       () => {

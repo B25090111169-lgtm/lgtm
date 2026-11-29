@@ -49,6 +49,8 @@ function render<P extends object>(component: React.ComponentType<P>, props?: P) 
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
+  vi.resetModules();
 });
 
 describe("application shell", () => {
@@ -95,6 +97,16 @@ describe("SearchBox", () => {
     expect(html).toContain('name="q"');
     expect(html).toContain("搜索知识库");
     expect(html).toContain("disabled");
+  });
+
+  it("uses the Pages prefix for native form submission", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/lgtm");
+    vi.resetModules();
+    const { SearchBox: PagesSearchBox } = await import("@/components/search-box");
+    const html = render(PagesSearchBox);
+
+    expect(html).toContain('action="/lgtm/search/"');
+    expect(html).not.toContain('action="/lgtm/lgtm/search/"');
   });
 
   it("enables submission for a populated initial query", () => {
