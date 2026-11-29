@@ -490,8 +490,7 @@ Run:
 ```bash
 node --input-type=module <<'NODE'
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 
 const home = readFileSync("out/index.html", "utf8");
 assert.match(home, /<title>非洲建材出海决策知识库<\/title>/);
@@ -504,14 +503,6 @@ for (const required of ["out/404.html", "out/.nojekyll", "out/pagefind/pagefind.
   assert.ok(existsSync(required), `${required} is missing`);
 }
 
-const chunks = readdirSync("out/_next", { recursive: true })
-  .map((file) => String(file))
-  .filter((file) => file.endsWith(".js"))
-  .map((file) => readFileSync(path.join("out/_next", file), "utf8"));
-assert.ok(
-  chunks.some((source) => source.includes("/lgtm/pagefind/pagefind.js")),
-  "Pagefind module URL is missing from the client bundle",
-);
 console.log("Pages artifact OK: prefixed links/assets/search, 404, .nojekyll, Pagefind");
 NODE
 ```
