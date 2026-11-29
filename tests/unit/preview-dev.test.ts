@@ -23,8 +23,10 @@ describe("preview development server", () => {
     const sandbox = await mkdtemp(path.join(projectRoot, ".preview-dev-test-"));
     await mkdir(path.join(sandbox, "scripts"), { recursive: true });
     await mkdir(path.join(sandbox, "app"), { recursive: true });
+    await mkdir(path.join(sandbox, "src/lib"), { recursive: true });
     await Promise.all([
       copyFile(path.join(projectRoot, "scripts/dev.mjs"), path.join(sandbox, "scripts/dev.mjs")),
+      copyFile(path.join(projectRoot, "src/lib/base-path.ts"), path.join(sandbox, "src/lib/base-path.ts")),
       symlink(path.join(projectRoot, "node_modules"), path.join(sandbox, "node_modules"), "dir"),
       writeFile(
         path.join(sandbox, "package.json"),
