@@ -8,7 +8,7 @@
     "build": "npm run validate:content && next build && pagefind --site out",
     "index:dev": "npm run validate:content && next build && pagefind --site out --output-path public/pagefind",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "tsx scripts/validate-content.ts",
