@@ -706,6 +706,7 @@ try {
   const entryHref = await entryLink.getAttribute("href");
   assert.ok(entryHref, "No prefixed entry link found");
   await entryLink.click();
+  await page.waitForURL((url) => url.pathname === entryHref);
   await page.waitForLoadState("networkidle");
   assert.equal(new URL(page.url()).pathname, entryHref);
 

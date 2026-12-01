@@ -1,3 +1,4 @@
+import { withBasePath } from "./base-path";
 import type { EntryFilters } from "./filter";
 import type { Entry } from "./types";
 
@@ -16,11 +17,15 @@ export function mapPagefindResults(
   entries: Entry[],
   results: PagefindResultData[],
 ): EntrySearchResult[] {
-  const entriesBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const entriesByUrl = new Map<string, Entry>();
+  for (const entry of entries) {
+    const entryUrl = withBasePath(`/e/${encodeURIComponent(entry.slug)}`);
+    entriesByUrl.set(entryUrl, entry);
+    entriesByUrl.set(`${entryUrl}/`, entry);
+  }
 
   return results.flatMap(({ url, excerpt }) => {
-    const match = /^\/e\/([^/]+)\/?$/.exec(url);
-    const entry = match ? entriesBySlug.get(decodeURIComponent(match[1])) : undefined;
+    const entry = entriesByUrl.get(url);
     return entry ? [{ entry, excerpt }] : [];
   });
 }
